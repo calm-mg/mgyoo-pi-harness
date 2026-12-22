@@ -111,4 +111,5 @@ try {
   bootstrap('uninstall'); assert.equal(existsSync(join(bin, win ? 'harness.cmd' : 'harness')), false);
   for (const file of originals) assert.equal(readFileSync(file, 'utf8'), '{}\n');
   console.log('OK: repeated setup, profile rollback, opt-in MCP, original settings and uninstall');
-} finally { rmSync(temp, { recursive: true, force: true, maxRetries: 3 }); }
+  // OMP's MCP daemon runs from temp and exits about 3 s after its last session; Windows cannot delete a running exe.
+} finally { rmSync(temp, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 }); }
