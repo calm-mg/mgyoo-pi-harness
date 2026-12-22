@@ -5,6 +5,7 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, r
 import { tmpdir } from 'node:os';
 import { delimiter, dirname, join } from 'node:path';
 import { createInterface } from 'node:readline';
+import { setTimeout as sleep } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 
 const repo = fileURLToPath(new URL('../../', import.meta.url));
@@ -50,6 +51,15 @@ async function status(tool, expectedMcp) {
   console.log(`${tool}: ${message.replaceAll('\n', ' · ')}`);
 }
 
+// OMP's daemon runs inside the profile and exits about 3 s after its last session.
+// Until then Windows refuses to move the profile (or to delete the running exe below).
+async function moveIdleProfiles(from, to) {
+  for (const deadline = Date.now() + 30_000; ; await sleep(250)) {
+    try { return renameSync(from, to); }
+    catch (err) { if (!win || !['EPERM', 'EBUSY', 'EACCES'].includes(err.code) || Date.now() > deadline) throw err; }
+  }
+}
+
 async function checkClaudeWork() {
   const agent = join(state, 'host', 'omp', '.omp', 'profiles', 'mgyoo', 'agent');
   const config = join(agent, 'config.yml');
@@ -92,7 +102,7 @@ try {
   const profiles = join(state, 'host'), snapshot = join(state, 'host.before');
   const settings = join('pi', 'agent', 'settings.json');
   writeFileSync(join(profiles, settings), '{"quietStartup":true}\n');
-  renameSync(profiles, snapshot); harness('setup', 'pi');
+  await moveIdleProfiles(profiles, snapshot); harness('setup', 'pi');
   assert.equal(existsSync(join(profiles, settings)), false);
   renameSync(profiles, join(state, 'host.trial')); renameSync(snapshot, profiles);
   assert.match(readFileSync(join(profiles, settings), 'utf8'), /quietStartup/);
@@ -111,5 +121,4 @@ try {
   bootstrap('uninstall'); assert.equal(existsSync(join(bin, win ? 'harness.cmd' : 'harness')), false);
   for (const file of originals) assert.equal(readFileSync(file, 'utf8'), '{}\n');
   console.log('OK: repeated setup, profile rollback, opt-in MCP, original settings and uninstall');
-  // OMP's MCP daemon runs from temp and exits about 3 s after its last session; Windows cannot delete a running exe.
 } finally { rmSync(temp, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 }); }
