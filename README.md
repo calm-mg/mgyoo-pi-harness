@@ -70,7 +70,7 @@ harness run omp --host
 # /harness-status 확인 후 종료
 ```
 
-**무엇이 고정되는가:** Pi 버전은 [`package.json`](package.json)의 정확한 개발 의존성 `@earendil-works/pi-coding-agent@1.6.0` 한 곳에서 [카탈로그](lib/catalog.mjs)가 읽습니다. 호스트 설치와 안전 모드 이미지는 이 버전을 npm에서 설치하고(install scripts 비활성), 확장 타입·테스트도 같은 버전의 lockfile 항목을 씁니다. Dependabot이 이 값과 lockfile을 함께 올리면 CI가 실제 설치로 검증합니다. 이 문서의 Pi 버전·링크가 다르면 테스트가 실패하므로 같은 PR에서 맞춥니다. Pi는 1.0.1부터 upstream `npm-shrinkwrap.json`을 배포하지 않습니다. Pi와 그 직접 의존성은 정확한 버전이지만 더 아래 의존성은 설치 시점의 npm 레지스트리에서 해석되며, 하네스 호스트 설치는 이 저장소의 개발용 lockfile을 사용하지 않습니다. OMP `19.0.1`은 공식 `build.stencil.so` 바이너리와 [플랫폼별 SHA-256](lib/omp-release.mjs)을 검증합니다. PATH의 OMP도 같은 바이트일 때만 재사용합니다. 호스트 OMP 자체에는 npm/Bun/Docker가 필요 없습니다. macOS·Linux·Windows용 x64/arm64 해시가 있으며 musl Linux에는 `libstdc++`와 `libgcc`가 필요합니다. 도구가 지원하는 플랫폼과 이 저장소에서 실측한 환경은 다릅니다([검증 범위](CONTRIBUTING.md)).
+**무엇이 고정되는가:** Pi 버전은 [`package.json`](package.json)의 정확한 개발 의존성 `@earendil-works/pi-coding-agent@1.6.0` 한 곳에서 [카탈로그](lib/catalog.mjs)가 읽습니다. 호스트 설치와 안전 모드 이미지는 이 버전을 npm에서 설치하고(install scripts 비활성), 확장 타입·테스트도 같은 버전의 lockfile 항목을 씁니다. Dependabot이 이 값과 lockfile을 함께 올리면 CI가 실제 설치로 검증합니다. 이 문서의 Pi 버전·링크가 다르면 테스트가 실패하므로 같은 PR에서 맞춥니다. Pi는 1.0.1부터 upstream `npm-shrinkwrap.json`을 배포하지 않습니다. Pi와 그 직접 의존성은 정확한 버전이지만 더 아래 의존성은 설치 시점의 npm 레지스트리에서 해석되며, 하네스 호스트 설치는 이 저장소의 개발용 lockfile을 사용하지 않습니다. OMP `19.8.9`는 공식 `build.stencil.so` 바이너리와 [플랫폼별 SHA-256](lib/omp-release.mjs)을 검증합니다. PATH의 OMP도 같은 바이트일 때만 재사용합니다. 호스트 OMP 자체에는 npm/Bun/Docker가 필요 없습니다. macOS·Linux·Windows용 x64/arm64 해시가 있으며 musl Linux에는 `libstdc++`와 `libgcc`가 필요합니다. 도구가 지원하는 플랫폼과 이 저장소에서 실측한 환경은 다릅니다([검증 범위](CONTRIBUTING.md)).
 
 컨테이너는 [digest 고정 Debian/Node 이미지](container/Dockerfile)에 bash·Git·ripgrep·인증서·util-linux 등을 설치합니다. 이미지/apt/npm/OMP 다운로드에 인터넷이 필요합니다. 개발용 TypeScript·Vitest 등은 [`package-lock.json`](package-lock.json) 대상이며 런처 설치 전 `npm ci`를 할 필요는 없습니다. `harness run pi --host -- --version`처럼 `--` 뒤에 도구 인수를 전달할 수 있습니다.
 
@@ -109,11 +109,11 @@ omp --config $ClaudeWorkPreset --no-session
 | `plan`, `advisor` | Fable 5.2 · high | 각각 계획 모드, 별도로 켠 advisor의 검토·조언. `todo`나 역할 배정만으로 계획 모드 또는 advisor가 시작되지는 않습니다. |
 | `commit` | Haiku 5.5 · medium | OMP의 커밋 메시지 생성용 모델 선택. 일반 `git commit`에는 영향이 없습니다. |
 
-[`/vibe`](https://github.com/can1357/oh-my-pi/blob/v19.1.0/docs/vibe-mode.md)는 따로 켜는 작업자 모드입니다. 기본 `fast` 작업자는 `sonic` → `smol`, `good` 작업자는 `task` → `task`이므로 둘 다 이 프리셋에서는 Sonnet입니다(개별 작업자 재정의가 없을 때). [advisor](https://github.com/can1357/oh-my-pi/blob/v19.1.0/docs/advisor-watchdog.md)는 작업자가 아니라 주 대화를 검토하는 별도 기능입니다. 프리셋은 어느 쪽도 켜지 않습니다.
+[`/vibe`](https://github.com/can1357/oh-my-pi/blob/v19.8.9/docs/vibe-mode.md)는 따로 켜는 작업자 모드입니다. 기본 `fast` 작업자는 `sonic` → `smol`, `good` 작업자는 `task` → `task`이므로 둘 다 이 프리셋에서는 Sonnet입니다(개별 작업자 재정의가 없을 때). [advisor](https://github.com/can1357/oh-my-pi/blob/v19.8.9/docs/advisor-watchdog.md)는 작업자가 아니라 주 대화를 검토하는 별도 기능입니다. 프리셋은 어느 쪽도 켜지 않습니다.
 
 나머지 `auto` 역할은 키 자체를 생략했습니다. `tiny`(제목 등 경량 작업), `memory`(기억 처리), `image`(이미지 생성), `web`(검색), `speech`/`dictation`(음성 합성/인식), `judge`(판정)는 각 기기의 기존 배정이나 OMP 자동 선택을 따릅니다. `retry.fallbackChains`도 지정하지 않습니다. 화면만으로 실패 시 대체 모델 순서를 알 수 없기 때문입니다.
 
-**버전과 접근 경계:** 하네스는 `19.0.1` 고정이고 호스트의 `omp --version`은 다를 수 있습니다. Linux ARM64에서 `19.0.1`과 `19.8.9` 모두 실제 `--config` 세션에서 같은 여덟 배정·강도가 로드됐습니다. 두 버전 모두 `omp config get` 자체에는 `--config`를 붙일 수 없으므로 적용 확인은 실행 중인 세션에서 합니다. `19.8.9`는 네 모델 ID를 내장 카탈로그에 갖고 있습니다. `19.0.1`의 내장 카탈로그에는 Opus 5.6과 Sonnet 5.6이 없어 온라인 카탈로그를 받아야 합니다. 받은 적 없는 새 홈을 네트워크 없이 열면 역할 배정은 5.6으로 보여도 활성 모델은 Opus 5.5로 대체되므로 상태 줄을 확인하세요. 계정 권한·할당량·서버 응답은 검증하지 않았습니다. `omp models anthropic`은 그 호스트에서 사용 가능한 목록을 보며, 인증이 없으면 비어 있을 수 있습니다.
+**버전과 접근 경계:** 하네스는 `19.8.9` 고정입니다. 이 버전은 프리셋의 네 모델 ID를 내장 카탈로그에 갖고 있어, Linux ARM64에서 네트워크 없이 처음 연 새 홈의 `--config` 세션도 Opus 5.6으로 열렸습니다. 호스트의 `omp --version`은 다를 수 있고 내장 모델 목록은 버전마다 다르므로 활성 모델은 상태 줄에서 확인하세요. `19.8.9`에서는 `omp config get modelRoles --config <프리셋 경로>`로 오버레이를 합친 배정을 볼 수 있지만, 이 명령은 활성 모델을 보여 주지 않습니다. 계정 권한·할당량·서버 응답은 검증하지 않았습니다. `omp models anthropic`은 그 호스트에서 사용 가능한 목록을 보며, 인증이 없으면 비어 있을 수 있습니다.
 
 `harness run omp --host -- --config <프리셋 절대경로>`는 개인 OMP가 아니라 **이미 준비된 하네스 전용 홈/프로필**에서 고정 버전을 실행합니다. 기본 `harness run omp`는 Docker에서 현재 작업 폴더(`/workspace`)와 전용 상태 볼륨만 마운트합니다. 다른 프로젝트 밖에 있는 체크아웃·호스트 절대경로·개인 인증은 보이지 않습니다. 이 프리셋을 위해 홈이나 체크아웃을 추가 마운트하지 마세요.
 
@@ -127,11 +127,11 @@ omp --config $ClaudeWorkPreset --no-session
 
 **한 군데만 편집하세요.** 두 엔진 모두 런처가 명시한 `--extension <resources>/config`를 읽습니다. 스킬은 `config/skills/<이름>/SKILL.md`에 [예제](config/skills/harness-review/SKILL.md)처럼 `name`, `description`, 절차를 씁니다(디렉터리와 같은 영문 소문자·숫자·하이픈 이름). Pi는 manifest의 `pi.skills`, OMP는 확장 디렉터리 옆 `skills/`를 탐색합니다. Pi는 중복 스킬 이름에서 먼저 읽은 것을 유지하고, OMP는 동일본은 합치되 내용이 다른 낮은 우선순위의 스킬에는 namespace를 붙일 수 있습니다.
 
-슬래시 명령은 [`config/status.js`](config/status.js)처럼 `api.registerCommand`를 호출하고 [`config/package.json`](config/package.json)의 `pi.extensions`에 `./이름.js`를 추가합니다. 이 방식은 단순 텍스트 치환이 아니라 양쪽에서 실행되는 코드입니다. 접두사 `harness-`와 고유 이름을 쓰세요. Pi의 동명 extension 명령은 `:1`, `:2` 등으로 구분되고 OMP는 마지막 등록이 이깁니다. 내장 명령 이름은 피하세요. Markdown 프롬프트의 기본 위치도 같지 않습니다([Pi `prompts/`](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/docs/prompt-templates.md), [OMP `commands/` 및 우선순위](https://github.com/can1357/oh-my-pi/blob/v19.0.1/docs/slash-command-internals.md)).
+슬래시 명령은 [`config/status.js`](config/status.js)처럼 `api.registerCommand`를 호출하고 [`config/package.json`](config/package.json)의 `pi.extensions`에 `./이름.js`를 추가합니다. 이 방식은 단순 텍스트 치환이 아니라 양쪽에서 실행되는 코드입니다. 접두사 `harness-`와 고유 이름을 쓰세요. Pi의 동명 extension 명령은 `:1`, `:2` 등으로 구분되고 OMP는 마지막 등록이 이깁니다. 내장 명령 이름은 피하세요. Markdown 프롬프트의 기본 위치도 같지 않습니다([Pi `prompts/`](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/docs/prompt-templates.md), [OMP `commands/` 및 우선순위](https://github.com/can1357/oh-my-pi/blob/v19.8.9/docs/slash-command-internals.md)).
 
 **선택 MCP (OMP 전용, 기본 미등록).** [`examples/mcp`](examples/mcp)의 `diffstat` 1.0.0은 이 저장소의 로컬 코드이며 입력으로 받은 Git patch의 추가/삭제 줄 수만 셉니다. 외부 패키지·토큰·네트워크 서버·파일 도구가 없습니다. 고정할 때는 검토한 Git 커밋을 사용하세요. Pi 1.x에도 [기본 MCP 클라이언트](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/docs/mcp.md)가 있지만 설정 위치(`~/.pi/agent/mcp.json`, 프로젝트 신뢰 후 `.pi/mcp.json`)가 달라 이 예제는 OMP에서만 검증합니다. 하네스는 어느 도구에도 MCP 서버를 자동 등록하지 않습니다. Pi 안전 모드의 경로 가드는 내장 파일 도구와 셸 명령만 검사하며 MCP 도구 인수는 해석하지 않습니다.
 
-예제 사용: **새 빈 테스트 프로젝트**의 루트에 `diff-stat.mjs`를, 그 안의 `.omp/mcp.json`에 `mcp.example.json`을 복사하세요. 기본 `harness run omp`로 열고 `/harness-status`에서 `mcp__diffstat_count_changes`를 확인합니다. 새 서버도 [OMP의 프로젝트 `mcpServers`](https://github.com/can1357/oh-my-pi/blob/v19.0.1/docs/mcp-config.md)에 다른 이름으로 추가합니다. 기존 파일을 덮어쓰지 마세요. 이 예제는 Node의 `--permission`으로 파일 쓰기·자식 실행 등을 허용하지 않습니다. 권한 모델은 적대적 코드를 격리하는 샌드박스가 아닙니다. 서버는 부모 환경을 상속하므로 호스트의 글로벌 프로필이나 비밀이 든 세션에 등록하지 마세요. 해당 프로젝트 항목을 제거하고 OMP를 다시 열면 꺼집니다. 설치 없이 소스를 검토하고, 임시 환경에서 도구 연결·호출까지 재현하려면 [호스트 스모크](CONTRIBUTING.md)를 사용하세요.
+예제 사용: **새 빈 테스트 프로젝트**의 루트에 `diff-stat.mjs`를, 그 안의 `.omp/mcp.json`에 `mcp.example.json`을 복사하세요. 기본 `harness run omp`로 열고 `/harness-status`에서 `mcp__diffstat_count_changes`를 확인합니다. 새 서버도 [OMP의 프로젝트 `mcpServers`](https://github.com/can1357/oh-my-pi/blob/v19.8.9/docs/mcp-config.md)에 다른 이름으로 추가합니다. 기존 파일을 덮어쓰지 마세요. 이 예제는 Node의 `--permission`으로 파일 쓰기·자식 실행 등을 허용하지 않습니다. 권한 모델은 적대적 코드를 격리하는 샌드박스가 아닙니다. 서버는 부모 환경을 상속하므로 호스트의 글로벌 프로필이나 비밀이 든 세션에 등록하지 마세요. 해당 프로젝트 항목을 제거하고 OMP를 다시 열면 꺼집니다. 설치 없이 소스를 검토하고, 임시 환경에서 도구 연결·호출까지 재현하려면 [호스트 스모크](CONTRIBUTING.md)를 사용하세요.
 
 수정 후 호스트에서는 `harness setup <도구> --dry-run`으로 차이를 본 뒤 `harness setup <도구>`로 적용합니다. 설치된 사본을 직접 수정한 경우 조용히 덮어쓰지 않습니다. 안전 모드에서는 다음 실행 시 이미지에 반영됩니다.
 
@@ -139,7 +139,7 @@ omp --config $ClaudeWorkPreset --no-session
 
 ## 업데이트·제거·기존 사용자
 
-**호스트 설정 되돌리기:** Pi·OMP 세션을 모두 종료하세요. `~/.pi`와 `~/.omp`가 아닌 **하네스 전용** `host` 폴더를 같은 비공개 상태 디렉터리 안에서 이름만 바꿔 보관합니다. 인증 DB를 복사·공유하지 않습니다. 기본 경로 예시이며 `MGYOO_HARNESS_HOME`을 지정했다면 그 경로를 사용하세요. `host.before`, `host.trial`이 이미 있으면 중단하고 사용하지 않은 이름을 고르세요.
+**호스트 설정 되돌리기:** Pi·OMP 세션을 모두 종료하세요. OMP는 마지막 세션이 끝난 뒤에도 전용 홈의 백그라운드 데몬이 약 3초 더 남을 수 있으므로 잠시 기다립니다. `~/.pi`와 `~/.omp`가 아닌 **하네스 전용** `host` 폴더를 같은 비공개 상태 디렉터리 안에서 이름만 바꿔 보관합니다. 인증 DB를 복사·공유하지 않습니다. 기본 경로 예시이며 `MGYOO_HARNESS_HOME`을 지정했다면 그 경로를 사용하세요. `host.before`, `host.trial`이 이미 있으면 중단하고 사용하지 않은 이름을 고르세요.
 
 ```sh
 cd "$HOME/.mgyoo-harness"
