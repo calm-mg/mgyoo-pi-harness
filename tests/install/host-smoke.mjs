@@ -65,7 +65,7 @@ async function checkClaudeWork() {
       roles: pi.pi.settings.getModelRoles(), active: ctx.model.provider + '/' + ctx.model.id, effort: pi.getThinkingLevel()
     }))
   });`);
-  const opus = 'anthropic/claude-opus-5-5:high', sonnet = 'anthropic/claude-sonnet-5-5:high';
+  const opus = 'anthropic/claude-opus-5-6:high', sonnet = 'anthropic/claude-sonnet-5-6:high';
   const fable = 'anthropic/claude-fable-5-2:high';
   const work = { ...base, default: opus, slow: opus, smol: sonnet, vision: sonnet, task: sonnet,
     plan: fable, advisor: fable, commit: 'anthropic/claude-haiku-5-5:medium' };
